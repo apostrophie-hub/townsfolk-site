@@ -45,6 +45,7 @@ with sync_playwright() as p:
             if (r and r.status!=200) or not ok: print('BROKEN',l)
         else: print('ext',l)
     # share image and demo previews
+    pg.evaluate("localStorage.setItem('tf-time','day')")  # the share picture is always the morning view
     pg2=b.new_page(viewport={'width':1200,'height':630},reduced_motion='reduce');pg2.goto(U+'index.html');pg2.add_style_tag(content='.btns,.menu,.sign,.timeb,.burger{display:none!important}.hero h1{font-size:62px!important}');pg2.wait_for_timeout(400);pg2.screenshot(path='/home/claude/site/img/share.jpg',type='jpeg',quality=86)
     pg3=b.new_page(viewport={'width':1280,'height':875},reduced_motion='reduce');pg3.goto(U+'demo/index.html');pg3.wait_for_timeout(300);pg3.screenshot(path='d1.png')
     pg4=b.new_page(viewport={'width':390,'height':800},reduced_motion='reduce');pg4.goto(U+'demo/index.html');pg4.wait_for_timeout(300);pg4.screenshot(path='dm.png')

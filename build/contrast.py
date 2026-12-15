@@ -7,7 +7,7 @@ def L(c):
     f=lambda v:v/12.92 if v<=.03928 else ((v+.055)/1.055)**2.4
     r,g,b=[f(x/255) for x in c[:3]]; return .2126*r+.7152*g+.0722*b
 def cr(a,b): a,b=sorted((L(a),L(b)),reverse=True); return (a+.05)/(b+.05)
-JS='''()=>{const o=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const t=w.currentNode;if(!t.textContent.trim())continue;const e=t.parentElement;if(e.closest('svg,script,style,noscript'))continue;const s=getComputedStyle(e);if(s.visibility==='hidden'||!e.offsetParent&&s.position!=='fixed')continue;const r=document.createRange();r.selectNodeContents(t);for(const b of r.getClientRects()){if(b.width<3||b.height<3||b.right<0||b.left>innerWidth)continue;o.push([t.textContent.trim().slice(0,40),s.color,parseFloat(s.fontSize),+s.fontWeight,b.left+scrollX,b.top+scrollY,b.width,b.height])}}return o}'''
+JS='''()=>{const o=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const t=w.currentNode;if(!t.textContent.trim())continue;const e=t.parentElement;if(e.closest(".vh"))continue;if(e.closest('svg,script,style,noscript'))continue;const s=getComputedStyle(e);if(s.visibility==='hidden'||!e.offsetParent&&s.position!=='fixed')continue;const r=document.createRange();r.selectNodeContents(t);for(const b of r.getClientRects()){if(b.width<3||b.height<3||b.right<0||b.left>innerWidth)continue;o.push([t.textContent.trim().slice(0,40),s.color,parseFloat(s.fontSize),+s.fontWeight,b.left+scrollX,b.top+scrollY,b.width,b.height])}}return o}'''
 n=0
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
