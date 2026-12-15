@@ -20,12 +20,12 @@ const draw=()=>{const k=$('#post input:checked').value,v=h.value.trim();$('#al')
 const t=!v?'Add a headline, so people know what happened.':v.length>52?'This is long for a phone. Try to say it in fewer words.':v===v.toUpperCase()&&/[A-Z]{4}/.test(v)?'All capitals are hard to read. Use normal letters.':'Good. It is short and says what happened.';if($('#a-t').textContent!==t)$('#a-t').textContent=t};
 $('#post').oninput=draw;
 /* message */
-const copy=(b,t)=>{const o=b.textContent,d=m=>{b.textContent=m;setTimeout(()=>b.textContent=o,2200)};(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>d('Copied'),()=>d('Select the text and copy it'))};
-const M='jason@apostrophie.org';$('#cp').onclick=e=>copy(e.target,M);
+const copy=(b,t,f='Select the text and copy it')=>{const o=b.textContent,d=m=>{b.textContent=m;setTimeout(()=>b.textContent=o,2200)};(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>d('Copied'),()=>d(f))};
+const M='jason@apostrophie.org';$('#cp').onclick=e=>copy(e.target,M,'Use the Email us link');
 const F=$('#brief');
 const bad=(el,m)=>{let p=el.parentNode.querySelector('.err');if(!m){p&&p.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');return}if(!p){p=document.createElement('p');p.className='err';p.id=el.id+'-e';el.after(p)}p.textContent=m;el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',p.id)};
 F.onsubmit=e=>{e.preventDefault();const need=[['#f-n','Add your name, so we know who to write to.'],['#f-o','Add your organization.'],['#f-m','Tell us a little about what you need.']];let first;need.forEach(([s,m])=>{const el=$(s),x=!el.value.trim();bad(el,x?m:'');if(x&&!first)first=el});if(first){first.focus();return}
-const g=n=>F.elements[n].value.trim(),t=`Hello Jason,\n\n${g('msg')}\n\nWhere we are: ${g('stage')}${g('link')?`\nLink: ${g('link')}`:''}${g('due')?`\nDue date: ${g('due')}`:''}\n\n${g('name')}\n${g('org')}`;
+const g=n=>F.elements[n].value.trim(),t=`Hello Townsfolk,\n\n${g('msg')}\n\nWhere we are: ${g('stage')}${g('link')?`\nLink: ${g('link')}`:''}${g('due')?`\nDue date: ${g('due')}`:''}\n\n${g('name')}\n${g('org')}`;
 $('#f-out').value=t;$('#out').hidden=false;const l=document.createElement('a');l.href=`mailto:${M}?subject=${encodeURIComponent('Website question from '+g('org'))}&body=${encodeURIComponent(t)}`;l.click();$('#out').scrollIntoView({block:'nearest'})};
 F.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')&&e.target.value.trim())bad(e.target,'')});
 $('#cp2').onclick=e=>copy(e.target,$('#f-out').value);
