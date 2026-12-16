@@ -13,7 +13,7 @@ MAILTO=f'mailto:{MAIL}?subject=Running%20for%20office'
 # ---- opening
 big=f'<svg class="big" viewBox="0 -19 89 19.4" aria-hidden="true" focusable="false"><g class="l1">{word("T",0,0)}</g><circle class="dot" cx="14.6" cy="-2.3" r="2.3"/><g class="l2">{word("RUTH",ADV["T"],0)}</g></svg>'.replace('fill="#0a0a0a"','')
 # ---- names
-NAMES=[('Truth','On the football field, in high school and in college.',''),('Mr.','A special education teacher in the Wake County schools.',''),('Principal','He led AMIkids Infinity, an alternative school in Wake County.',''),('Dr.','A PhD in public affairs from the University of Central Florida.',''),('Director','He ran the state office of the North Carolina NAACP.',''),('Professor','He teaches social work at NC State University.','')]
+NAMES=[('Truth','On the football field, in high school and in college.',''),('Mr.','A special education teacher in the Wake County schools.',''),('Principal','He led AMIkids Infinity, an alternative school in Wake County.',''),('Dr.','A PhD in public affairs from the University of Central Florida.',''),('Director','He ran the state office of the <a href="../naacp-north-carolina/index.html">North Carolina NAACP</a>.',''),('Professor','He teaches social work at NC State University.','')]
 names=''.join(f'<li><b><i>{a}</i> Ruth</b><p>{b}</p></li>' for a,b,_ in NAMES)+'<li class="home"><b>Dad</b><p>At home, the name that counts the most.</p></li>'
 # ---- the idea
 seq='TERRANCE RUTH'

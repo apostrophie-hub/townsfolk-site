@@ -31,6 +31,6 @@ F.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')&&e.targe
 $('#cp2').onclick=e=>copy(e.target,$('#f-out').value);
 }
 
-/* campaign film: rests on the finished design, plays once when it comes into view */
-{const v=document.getElementById('film'),b=document.getElementById('fplay');if(v&&b){b.hidden=false;const s=()=>b.textContent=!v.paused?'Pause':v.ended?'Play it again':'Play the film';const w=v.parentNode;w.classList.add('js');v.onplay=v.onpause=s;v.onplaying=()=>w.classList.add('on');v.onended=()=>{w.classList.remove('on');s()};b.onclick=()=>{if(v.paused){if(v.ended)v.currentTime=0;v.play()}else v.pause()};
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>v.play().catch(()=>{}),900)}},{threshold:.6}).observe(v)}}
+/* project films: each rests on the finished design and plays once when it comes into view */
+document.querySelectorAll('.film').forEach(w=>{const v=w.querySelector('video'),b=w.querySelector('button');b.hidden=false;const s=()=>b.textContent=!v.paused?'Pause':v.ended?'Play it again':'Play the film';w.classList.add('js');v.onplay=v.onpause=s;v.onplaying=()=>w.classList.add('on');v.onended=()=>{w.classList.remove('on');s()};b.onclick=()=>{if(v.paused){if(v.ended)v.currentTime=0;v.play()}else v.pause()};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const c=navigator.connection;if(!(c&&c.saveData))setTimeout(()=>v.play().catch(()=>{}),900)}},{threshold:.6}).observe(v)});
