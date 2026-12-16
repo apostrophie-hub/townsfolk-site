@@ -61,5 +61,22 @@ def sign(a):
     L=L.rotate(-1.6,center=(.45*W,.83*H),resample=Image.BICUBIC); im.paste(L,(0,0),L); return cv2.cvtColor(np.asarray(im),cv2.COLOR_RGB2BGR)
 def prints():
     news('s_poster.png','c-king',p=5.8,un=.8); news('s_mule.png','c-mule',p=4.9,un=.75); news('s_barber.png','c-barber',p=4.9,spot=True,un=.8,g=.8); news('s_endpov.png','c-endpov',p=5.2,un=1.1,clean=sign); news('s_signs.png','c-signs',p=5.6,spot=True,un=.8); news('s_selma.png','c-selma',p=4.9,un=.8,g=.88,clean=noplay(60,42,10)); news('s_singer.png','c-singer',p=4.9,spot=True,un=.8,g=.78,clean=noplay(58,43,9.6)); news('s_valley.png','c-valley',p=4.9,un=.6)
+V='/home/claude/v4/'
+def rally():
+    """the march photograph (1567 x 973). It is sharp already: a clean enlargement only, no invented detail in anybody's face"""
+    a=cv2.imread(V+'rally.png').astype(np.float32); b=cv2.resize(a,(2400,1490),interpolation=cv2.INTER_LANCZOS4); b=np.clip(b+.45*(b-cv2.GaussianBlur(b,(0,0),1.6)),0,255); sv(grain(warm(curve(b,4,250)),2.6),'rally',2400,74)
+    m=cv2.resize(a,(1440,894),interpolation=cv2.INTER_AREA); sv(warm(curve(m,4,250)),'rally-m',1440,76); c=crop(a,.14,0,.96,1); h,w=c.shape[:2]; c=c[:,:round(h*4/3)] if w/h>4/3 else c; sv(warm(curve(cv2.resize(c,(840,630),interpolation=cv2.INTER_AREA),4,250)),'c-rally',840,78)
+def painting():
+    """the painting, from the photograph of the signed print (1024 x 921)"""
+    p=cv2.imread(V+'p.png'); H_,W_=p.shape[:2]; hf=cv2.imread(V+'r_high.png').astype(np.float32); rm=cv2.imread(V+'r_rema.png').astype(np.float32); cu=cv2.resize(p,(W_*4,H_*4),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    f=.68*hf+.32*rm; m=np.zeros((H_*4,W_*4),np.float32); cv2.ellipse(m,(int(484*4),int(152*4)),(int(56*4),int(72*4)),0,0,360,1,-1); m=cv2.GaussianBlur(m,(0,0),36)[:,:,None]; g=.62*hf+.38*cu; f=f*(1-m)+g*m
+    cv2.imwrite(V+'full.png',np.clip(f,0,255).astype(np.uint8)); f=curve(f,10,246)
+    # covers: the top three quarters, so tall and wide screens both keep her face and hands
+    c=f[8*4:738*4,2*4:(W_-2)*4]; c=cv2.resize(c,(2880,round(2880*c.shape[0]/c.shape[1])),interpolation=cv2.INTER_AREA); sv(grain(c,2.2),'rosa',2880,72); sv(c,'rosa-m',1600,78)
+    y0,x0=70,268; w=470; c=f[y0*4:round(y0+w*1.08)*4,x0*4:(x0+w)*4]; sv(c,'rosa-s',1080,76)
+    # the same cut as the old file, for the slider
+    s=2.51; X,Y=3+1.5*s,1+1.3*s; w,h=381*s,221*s; c=f[round(Y*4):round((Y+h)*4),round(X*4):round((X+w)*4)]; sv(c,'rosa-cmp',1600,80); print('cmp',c.shape)
+    # the whole print with its margins and signatures
+    o=cv2.imread('/mnt/user-data/uploads/ec6bfcae-image.png'); k=1600/1024; q=cv2.resize(o,(1600,1439),interpolation=cv2.INTER_LANCZOS4).astype(np.float32); q=np.clip(q+.5*(q-cv2.GaussianBlur(q,(0,0),1.3)),0,255); u=cv2.resize(cv2.imread(V+'full.png').astype(np.float32),(round(W_*k),round(H_*k)),interpolation=cv2.INTER_AREA); x,y=round(25*k),round(25*k); q[y:y+u.shape[0],x:x+u.shape[1]]=u; sv(q,'print',1600,80)
 if __name__=='__main__':
     for f in sys.argv[1:]: globals()[f]()
