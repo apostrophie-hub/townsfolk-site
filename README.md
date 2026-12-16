@@ -13,6 +13,7 @@ Live at https://townsfolk.apostrophie.org (GitHub Pages, branch `main`, root).
 - `demo/`: Wrenfield, an invented town, as a working demonstration site. It has a resident side (address lookup, bill payment, shelter booking, request tracking, events, search, library) and a staff desk (requests, page editor, alerts, search report, roles). All data is invented and nothing is sent to a server.
 - `work/terrance-ruth/`: case study of the Terrance Ruth campaign for mayor of Raleigh. `site/` inside it is a working showcase copy of the 2021 campaign website (marked as a showcase, `noindex`, sends nothing). `film.mp4` (720p, phones) and `film-1080.mp4` (wider screens) are the film on the home page. The home page work section is `#work`.
 - `work/naacp-north-carolina/`: case study of the NC NAACP banquet book (2017 before, 2018 after) and website. `site/` inside it is a rebuilt, working showcase of the website (marked as a showcase, `noindex`, sends nothing). `film.mp4` and `film-1080.mp4` are its film on the home page.
+- `work/poor-peoples-campaign/`: case study and working website showcase for the Poor People's Campaign (showcase bar, `noindex`, sends nothing). Every picture on it is our own block print, cut by the scripts in `build/poor_art/`. No painting or photo from another artist is used. The campaign's name and logo belong to the campaign.
 - `email/`: the email signature and its logo picture.
 - `fonts/`: National Park, Atkinson Hyperlegible Next and Bitter, with their licenses (SIL Open Font License).
 - `build/`: the scripts that write the pages.
@@ -24,6 +25,7 @@ The pages are generated. Do not edit the HTML files by hand, because the next bu
 1. Edit the scripts in `build/` (`home.py`, `evaluate.py`, `sectors.py`, `capability.py`, `demo.py`, with shared parts in `build.py` and styles in `site.css`, `home.css`, `demo.css`). The demo script is `demo.js` plus `demo2.js`, and its styles are `demo.css` plus `demo2.css`.
    The case study is `ruth.py` (page), `ruth_site.py` (campaign site copy), `ruth_art.py` (mark, letters, street), `ruth.css` and `ruth.js`. The film is `ruth_film.py` plus `ruth_shoot.py` (60 frames a second, 6 samples in each frame for motion blur; run `all 0 2` and `all 1 2` at the same time). `wren_shots.py` takes the Wrenfield pictures for the home page.
    The NC NAACP work is `naacp.py` (page), `naacp_site.py` (website), `naacp_art.py` (cover drawn as vectors), `naacp_prep.py` (pictures and font), `naacp.css` and `naacp.js`. Its film is `naacp_film.py`, shot with `FILM=film_nc OUT=fr_nc python3 ruth_shoot.py all 0 2` and `all 1 2`.
+   The Poor People's Campaign work is `poor.py` (page), `poor_site.py` (website), `poor.css`, `poor.js` and `poor_film.py`. The linocut engine is in `poor_art/`: `ink.py` (cuts), `march.py` (98 people, a strip that repeats without a seam), `blocks.py` (poster blocks), `scene.py` (the woman on the bus and the handshake), `covers2.py` (all the files for the web), `export.py` and `prep.py` (fonts).
 2. Set the paths `B` (the build folder) and `O` (the output folder) at the top of `build/build.py`.
 3. Run each page script with Python 3.
 4. Run the checks (`axe.py`, `contrast.py`, `keys.py`) against a local server. They need Playwright, Chrome and axe-core.
@@ -33,6 +35,7 @@ The pages are generated. Do not edit the HTML files by hand, because the next bu
 
 - No cookies, no trackers, no requests to other hosts.
 - Every page must pass the automated accessibility test, the contrast check, the keyboard walk and the 320 pixel reflow check before a push.
-- Case study test: `check_ruth.py` and `check_nc.py` (contrast, reflow, keyboard, structure, links).
+- Fit test: `check_fit.py site`, `case`, `others` and `rest`. It finds any word that leaves the screen or its box, on 10 screen sizes, at 100, 124 and 150 percent text. Some phones enlarge text only, so test every new page with it.
+- Case study test: `check_ruth.py`, `check_nc.py` and `check_pp.py` (contrast, reflow, keyboard, structure, links).
 - Demo tests: `t_demo.py` and `t_demo2.py` (functions), `axe_demo.py` (accessibility on every demo screen), `contrast_demo.py` (contrast).
 - The logo is drawn as shapes (`build/logo2.json`). Do not type the name in a font to make a logo.

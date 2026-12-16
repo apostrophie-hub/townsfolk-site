@@ -1,6 +1,9 @@
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),sm=t=>t*t*t*(t*(6*t-15)+10),mix=(a,b,t)=>a+(b-a)*t;
+/* some phones enlarge text only. The printed pages are pictures of print, so this measures that setting and takes it back out of them */
+const tz=()=>{const e=document.createElement('span');e.textContent='HHHHHHHHHHHH';e.style.cssText='position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:100px/1 Arial,Helvetica,sans-serif';document.body.append(e);const w=e.getBoundingClientRect().width;e.style.fontSize='100px';const c=document.createElement('canvas').getContext('2d');c.font='100px Arial,Helvetica,sans-serif';const r=w/c.measureText(e.textContent).width;e.remove();document.documentElement.style.setProperty('--tz',r>1.02&&r<4?r.toFixed(3):1)};
+tz();addEventListener('resize',tz);addEventListener('pageshow',tz);
 /* the book in the light follows the pointer, slowly */
 {const b=$('#bk3'),o=$('.open');if(!calm&&matchMedia('(hover:hover) and (min-width:861px)').matches){let tx=6,ty=-27,x=6,y=-27,r=0;const go=()=>{x+=(tx-x)*.05;y+=(ty-y)*.05;b.style.setProperty('--bx',x.toFixed(2)+'deg');b.style.setProperty('--by',y.toFixed(2)+'deg');r=Math.abs(tx-x)+Math.abs(ty-y)>.02?requestAnimationFrame(go):0};
 o.addEventListener('pointermove',e=>{const q=o.getBoundingClientRect();ty=-27+(e.clientX-q.left)/q.width*16-8;tx=6-((e.clientY-q.top)/q.height-.5)*7;if(!r)r=requestAnimationFrame(go)})}}
