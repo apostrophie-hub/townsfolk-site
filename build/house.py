@@ -8,9 +8,9 @@ def film(label,by='The film'): return f'<div class="film"><video muted loop play
 def facts(*r): return '<dl class="facts">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in r)+'</dl>'
 CASES={'garden-park':('Garden Park Publishing','A light on in every window','The Garden Park Publishing website, with a brick house on an open book in a painted garden'),
 'creal':('C’Real','Somebody here knows your usual','The C’Real corner shop, with a yellow awning and two people at the window'),
-'on-the-way-to-winning':('On The Way To Winning','For everyone still on the way','The On The Way To Winning logo, black words over a sand colored W')}
+'on-the-way-to-winning':('On The Way To Winning','For everyone still on the way','A desert road at sunrise, where the sun is a large W')}
 def last(slug,h,p):
-    more=''.join(f'<a href="../{k}/index.html"><img src="../{k}/img/card.jpg" alt="{a}" width="800" height="1000" loading="lazy"><div><h3>{n}</h3><p style="margin-top:6px">{t}</p></div></a>' for k,(n,t,a) in CASES.items() if k!=slug)
+    more=''.join(f'<a href="../{k}/index.html"><img src="../{k}/img/card.jpg?v=2" alt="{a}" width="800" height="1000" loading="lazy"><div><h3>{n}</h3><p style="margin-top:6px">{t}</p></div></a>' for k,(n,t,a) in CASES.items() if k!=slug)
     return f'<section class="band home dark" aria-labelledby="h-last"><div class="in pair"><div><h2 id="h-last">{h}</h2><p class="lede">{p}</p><div class="btns" style="margin-top:28px"><a class="btn" href="{PRE}index.html#talk">Talk with us</a><a class="btn line" href="{PRE}index.html#work">See all of our work</a></div></div><div class="more2">{more}</div></div></section>'
 def write(slug,title,desc,search,css,body,js,theme,preload='',darktop=True):
     hd=head(title,desc,search,css=open(B+'house.css').read()+css,pre=PRE)
