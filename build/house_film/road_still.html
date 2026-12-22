@@ -1,0 +1,2 @@
+<!DOCTYPE html><meta charset="utf-8"><style>*{margin:0}body{background:#000}</style><canvas id="c"></canvas><script src="w.js"></script><script src="road.js"></script><script>
+const R=makeRoadGL(WD,TD);function go(W,H,y0,lw,dawn,rise,rb,travel){const c=document.getElementById('c');c.width=W;c.height=H;const x=c.getContext('2d');R.render(x,W,H,{dawn,rise,morn:0,day:0,gap:0,words:0,travel,t:3,g:1,sc:1,o:{y0,lw,rb}});return c.toDataURL('image/jpeg',.93)}</script>

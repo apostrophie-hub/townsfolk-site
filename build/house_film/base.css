@@ -1,0 +1,4 @@
+*{box-sizing:border-box;margin:0}html,body{width:960px;height:1200px;overflow:hidden;background:#000}
+#st{position:absolute;inset:0;overflow:hidden}.sc{position:absolute;inset:0;opacity:0;overflow:hidden;will-change:opacity,filter}
+.sc>img,.cam{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
+.tx{position:absolute;left:0;right:0;text-align:center;opacity:0}

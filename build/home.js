@@ -34,3 +34,15 @@ $('#cp2').onclick=e=>copy(e.target,$('#f-out').value);
 /* project films: each rests on the finished design and plays once when it comes into view */
 document.querySelectorAll('.film').forEach(w=>{const v=w.querySelector('video'),b=w.querySelector('button');b.hidden=false;const s=()=>b.textContent=!v.paused?'Pause':v.ended?'Play it again':'Play the film';w.classList.add('js');v.onplay=v.onpause=s;v.onplaying=()=>w.classList.add('on');v.onended=()=>{w.classList.remove('on');s()};b.onclick=()=>{if(v.paused){if(v.ended)v.currentTime=0;v.play()}else v.pause()};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const c=navigator.connection;if(!(c&&c.saveData))setTimeout(()=>v.play().catch(()=>{}),900)}},{threshold:.6}).observe(v)});
+
+/* our own companies: the picture comes alive under the mouse. With no mouse, it plays when it is in view. The button always works. */
+{const C=[...document.querySelectorAll('.card')],nc=navigator.connection,save=nc&&nc.saveData,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches,stops=[];
+C.forEach(c=>{const w=c.querySelector('.w'),v=w.querySelector('video'),b=w.querySelector('button'),s=b.querySelector('span'),p=b.querySelector('path');let want=false,mine=false,armed=false;b.hidden=false;
+const arm=()=>{if(armed)return;armed=true;v.preload='auto';v.src=v.dataset.src;v.load()};
+const face=()=>{const on=!v.paused;p.setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');s.textContent=(on?'Pause the ':'Play the ')+b.dataset.n+' film'};
+const play=()=>{stops.forEach(x=>x!==stop&&x());want=true;arm();if(v.readyState>=3)v.play().catch(()=>{})},stop=()=>{want=false;v.pause();w.classList.remove('on');clearTimeout(c._t);c._t=setTimeout(()=>{if(v.paused&&armed)v.currentTime=0},460)};stops.push(stop);
+v.addEventListener('canplay',()=>{if(want&&v.paused)v.play().catch(()=>{})});v.onplaying=()=>{if(want)w.classList.add('on')};v.addEventListener('play',face);v.addEventListener('pause',face);
+b.onclick=()=>{mine=true;v.paused?play():(want=false,v.pause())};
+if(!save)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){arm();o.disconnect()}},{rootMargin:'500px 0px'}).observe(c);
+if(mouse){if(!calm)c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()});c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mine=false;stop()}})}
+else if(!calm&&!save)new IntersectionObserver(e=>{const y=e[0].intersectionRatio>=.7;if(!e[0].isIntersecting||e[0].intersectionRatio<.35){if(want)stop();mine=false}else if(y&&!mine)play()},{threshold:[0,.35,.7]}).observe(w)})}

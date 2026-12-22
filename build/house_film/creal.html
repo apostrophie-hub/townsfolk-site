@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.scr{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(#04251500,#042515cc 60%,#042515eb)}
+.tx{font-family:'Playfair Display',serif;font-weight:800;font-size:104px;line-height:1.02;letter-spacing:-.02em;color:#FFFBEF}.tx i{font-weight:500}
+.pn{position:absolute;left:0;width:960px;height:1200px;display:grid;justify-items:center;align-content:center;color:#063B21}.pn img{width:640px;height:760px;object-fit:contain}.pn p{font:800 132px/1 'Playfair Display',serif;letter-spacing:-.02em;margin-top:26px}
+</style><div id="st"><div class="sc" id="store"><img src="C/store.jpg"><div class="scr"></div><p class="tx" id="t1" style="bottom:110px">Good <i>morning.</i></p></div>
+<div class="sc" id="wall"><img src="C/wall.jpg"><div class="scr"></div><p class="tx" id="t2" style="bottom:110px">The <i>usual?</i></p></div>
+<div class="sc" id="cup" style="background:#fbe08d"><canvas width="960" height="1200" id="cc"></canvas></div>
+<div class="sc" id="reg" style="background:#FFE18B"><div class="pn" id="p0" style="background:#FFE18B"><img src="C/newsboy.svg"><p>Benny</p></div><div class="pn" id="p1" style="background:#CDE1ED"><img src="C/express.svg"><p>Miles</p></div><div class="pn" id="p2" style="background:#FFC3BE"><img src="C/hail.svg"><p>Ruby</p></div></div>
+<div class="sc" id="hand"><img src="C/hand.jpg"><div class="scr"></div><p class="tx" id="t3" style="bottom:110px">See you <i>tomorrow.</i></p></div></div>
+<script src="base.js"></script><script>
+const T=16,F=[];document.querySelectorAll('img').forEach(i=>i.src=i.getAttribute('src').replace('C/','../apostrophie-hub/contrarian-site/work/creal/img/'));for(let i=1;i<=90;i++){const m=new Image();m.src=`cup/f${String(i).padStart(3,'0')}.jpg`;F.push(m)}
+const cx=$('#cc').getContext('2d');window.ready=(async()=>{await document.fonts.load("800 90px 'Playfair Display'");await document.fonts.load("italic 500 90px 'Playfair Display'");await Promise.all([...document.images,...F].map(i=>i.decode().catch(()=>{})))})();
+async function render(t){t=((t%T)+T)%T;
+ const s=$('#store'),st=t<8?t:t-16;vis(s,st,-1.9,-.9,2.9,3.85);cam(s.firstChild,1536,1024,L(.475,.44,ss(-2.4,4.4,st)),L(.5,.485,ss(-2.4,4.4,st)),L(1802,1960,ss(-2.4,4.4,st)));line($('#t1'),st,.35,1.15,2.7,3.4);
+ vis($('#wall'),t,2.9,3.8,6,6.95);cam($('#wall').firstChild,1536,1024,L(.42,.73,ss(2.4,6.9,t)),.5,1806);line($('#t2'),t,3.8,4.6,5.8,6.5);
+ vis($('#cup'),t,6,6.9,9.3,10.15);{const f=cl((t-6.15)*30*.93+4,0,89),a=Math.floor(f);cx.globalAlpha=1;const z=1+.03*ss(6,10,t);cx.setTransform(z,0,0,z,480*(1-z),700*(1-z));cx.drawImage(F[a],0,0,960,1200)}
+ vis($('#reg'),t,9.3,10.1,12.7,13.55);{const u=cl((t-9.75)/3.05),y=2400*(.45*u+.55*ss(0,1,u));['#p0','#p1','#p2'].forEach((q,i)=>{const e=$(q),yy=i*1200-y;e.style.transform=`translateY(${yy.toFixed(2)}px)`;e.querySelector('img').style.transform=`translateY(${(yy*.10).toFixed(2)}px)`})}
+ vis($('#hand'),t,12.7,13.5,14.1,15.15);cam($('#hand').firstChild,1122,1402,L(.5,.52,ss(12.4,16,t)),L(.5,.47,ss(12.4,16,t)),L(964,1040,ss(12.4,16,t)));line($('#t3'),t,13.1,13.8,14.6,15.2)}
+</script>

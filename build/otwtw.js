@@ -1,0 +1,10 @@
+/* write your before: a poster with the visitor's own lines in the night sky */
+{const c=$('#pst'),x=c.getContext('2d'),f=$('#bf'),st=$('#bfs'),im=new Image();
+const fit=(t,max,s0)=>{let s=s0;for(;s>40;s-=2){x.font=`italic 500 ${s}px "Playfair Display",Georgia,serif`;const w=t.split(' ');let L=[],l='';for(const q of w){const n=l?l+' '+q:q;if(x.measureText(n).width>max&&l){L.push(l);l=q}else l=n}L.push(l);if(L.length<=2&&L.every(k=>x.measureText(k).width<=max))return[s,L]}return[40,[t]]};
+const draw=()=>{const v=['a','b','c'].map(k=>f.elements[k].value.trim()).filter(Boolean);x.clearRect(0,0,1080,1350);x.drawImage(im,0,0,1080,1350);const g=x.createLinearGradient(0,0,0,760);g.addColorStop(0,'rgba(8,6,5,.62)');g.addColorStop(.8,'rgba(8,6,5,.34)');g.addColorStop(1,'rgba(8,6,5,0)');x.fillStyle=g;x.fillRect(0,0,1080,760);
+x.textAlign='center';x.textBaseline='alphabetic';const F=v.map(t=>fit(t,900,v.length===1?104:76)),H=F.reduce((a,[s,L])=>a+L.length*s*1.12,0)+(v.length-1)*46;let y=Math.max(130,(790-H)/2+30);
+F.forEach(([s,L],i)=>{x.font=`italic 500 ${s}px "Playfair Display",Georgia,serif`;x.fillStyle=['#e6d8c9','#f3e6d8','#fffaf3'][i+3-F.length];x.shadowColor='rgba(255,190,120,.45)';x.shadowBlur=18;L.forEach(l=>{y+=s*1.12;x.fillText(l,540,y-s*.22)});y+=46});x.shadowBlur=0;
+x.fillStyle='#fff';x.font='800 50px "Playfair Display",Georgia,serif';x.fillText('Still on the way.',540,1288);
+st.textContent=v.length?`Your poster says: ${v.join(' ')} Still on the way. Behind the words, the sun comes up over a long road.`:'Your poster has a road at sunrise and the words, Still on the way.'};
+im.onload=()=>Promise.all([document.fonts.load('italic 500 60px "Playfair Display"'),document.fonts.load('800 60px "Playfair Display"')]).then(draw,draw);im.src='img/poster.jpg';
+f.addEventListener('input',draw);f.onsubmit=e=>{e.preventDefault();c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='still-on-the-way.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')}}

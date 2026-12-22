@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+#pop{border:0;position:absolute;left:0;top:0;width:960px;height:1200px;transform-origin:50% 66%}
+#dusk{background:#14213d}#hc::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:600px;margin-bottom:-2px;background:url(sky.png)}
+#ttl{color:#24465c;top:112px;font-size:148px;line-height:.86;z-index:9}#ttl small{display:block;font-size:46px;letter-spacing:.36em;margin:26px 0 0 .36em;font-weight:800}#ttl em{display:block;font:italic 500 36px/1.2 Fraunces;font-variation-settings:'SOFT' 100,'WONK' 1;color:#33424a;margin-top:22px;letter-spacing:0}.ro{position:absolute;opacity:0}
+.scr{position:absolute;left:0;right:0;bottom:0;height:56%;background:linear-gradient(#14213d00,#14213dd9 62%,#14213df2)}
+.pap{position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(#efe2c400,#efe2c4f2 48%,#efe2c4)}
+.tx{font-family:Fraunces,serif;font-weight:900;font-variation-settings:'SOFT' 100,'WONK' 1;font-size:96px;line-height:1.02;letter-spacing:-.01em}
+</style><div id="st"><div class="sc" id="gard"><iframe id="pop" src="../apostrophie-hub/contrarian-site/work/garden-park/pop/index.html#hold"></iframe><p class="tx" id="ttl">GARDEN<br>PARK<small>PUBLISHING</small><em>Books that bring families together.</em></p></div>
+<div class="sc" id="dusk"><div class="cam" id="hc"><img src="../apostrophie-hub/contrarian-site/work/garden-park/img/house-dusk.webp" width="1890" height="1040" style="display:block"></div><div class="scr"></div><p class="tx" id="t1" style="bottom:96px;color:#fff4dc">A light on in<br>every window.</p></div>
+<div class="sc" id="table"><img id="kit" src="../apostrophie-hub/contrarian-site/work/garden-park/img/kit-tall.jpg"><div class="pap"></div><p class="tx" id="t2" style="bottom:96px;color:#1E4A57">Big print.<br>No squinting.</p></div></div>
+<script src="base.js"></script><script>
+const T=16,R={vessel:[39.683,16.827,16.931,28.846,3.9],fan:[41.534,8.173,13.069,19.712,4.0],upperl:[25.661,18.75,17.46,25,4.35],wseries:[53.175,18.75,17.46,25,4.75],door:[41.005,47.115,14.286,29.808,5.2],poppop:[4.762,51.442,23.545,27.885,3.7],prompt:[68.254,51.442,23.28,27.885,4.5],originals:[7.143,27.885,20.37,22.596,4.2],bll:[69.048,27.885,20.106,22.596,4.9]};
+const hc=$('#hc');hc.style.width='1890px';hc.style.height='1040px';for(const k in R){const i=new Image();i.src=`../apostrophie-hub/contrarian-site/work/garden-park/img/room-${k}.webp`;i.className='ro';i.id='r-'+k;i.style.cssText=`left:${R[k][0]}%;top:${R[k][1]}%;width:${R[k][2]}%;height:${R[k][3]}%`;hc.append(i)}
+const pop=$('#pop');let inf=null,W;
+window.ready=(async()=>{await document.fonts.ready;await new Promise(r=>{const f=()=>{W=pop.contentWindow;W&&W.gp&&W.document.readyState==='complete'?r():setTimeout(f,60)};f()});
+ const s=W.document.createElement('style');s.textContent='.hero{max-height:none!important;height:1200px!important}';W.document.head.append(s);await W.document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+ inf=W.document.getAnimations().filter(a=>a.effect&&a.effect.getTiming().iterations===Infinity).map(a=>{const q=a.effect.getTiming();const d=+q.duration*(/alternate/.test(q.direction)?2:1);a.pause();return[a,d,Math.max(1,Math.round(T*1000/d)),q.delay||0]})})();
+async function render(t){t=((t%T)+T)%T;
+ if(t<8)vis($('#gard'),t,null,0,2.7,3.75);else vis($('#gard'),t,9.9,10.7,null,null);{const k=t<8?1-ss(1.5,2.6,t):ss(14.2,15.5,t),e=$('#ttl');e.style.opacity=k;e.style.transform=`translateY(${((1-k)*(t<8?-14:18)).toFixed(2)}px)`}
+ const ms=t<8?5600:L(960,5600,cl((t-10.5)/4.75));W.gp.seek(ms);inf.forEach(([a,d,n,dl])=>a.currentTime=((t/T*n)%1)*d+Math.max(0,dl));
+ const u=((t+16-15.2)%16);const z=t<8?1+.075*ss(-.8,4.4,t):(t>15.2?1+.075*ss(-.8,4.4,t-16):1+0*u);pop.style.transform=`scale(${z.toFixed(5)})`;
+ vis($('#dusk'),t,2.7,3.7,7,8.05);cam(hc,1890,1040,.5,.47,L(2360,1960,ss(2.2,8.6,t)));for(const k in R)$('#r-'+k).style.opacity=ss(R[k][4],R[k][4]+.8,t);line($('#t1'),t,4.3,5.2,6.9,7.7);
+ vis($('#table'),t,7,8,9.9,10.75);cam($('#kit'),1200,1600,L(.55,.52,ss(6.6,11,t)),L(.60,.57,ss(6.6,11,t)),L(1430,1320,ss(6.6,11,t)));line($('#t2'),t,7.7,8.5,9.8,10.4);
+}
+</script>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><canvas id="c" width="960" height="1200"></canvas><script src="base.js"></script><script src="w.js"></script><script src="road.js"></script><script>
+const T=16,cx=$('#c').getContext('2d');const R=makeRoadGL(WD,TD);window.ready=(async()=>{await document.fonts.load("italic 400 60px 'Playfair Display'");await document.fonts.ready;if(!R)throw 'no gl'})();
+const CAPS=[["The early losses.",3.3,4.95],["The empty rooms.",5.0,6.65],["The bets nobody|believed in.",6.7,8.5],["The moments|before it worked.",8.6,10.5]];
+async function render(t){t=((t%T)+T)%T;const x=t<8?t:t-16; /* x runs from -8 to 8 with the logo at 0 */
+ const out=ss(.7,3.2,t), i=ss(10,15.2,t), late=t>=8;
+ const s=late?{dawn:ss(9.6,12.2,t),rise:ss(10.4,13.4,t),morn:ss(12.2,13.8,t),day:ss(13.5,14.8,t),gap:ss(14.4,15.1,t),words:ss(14.7,15.7,t)}
+  :{dawn:1-ss(1.9,3.4,t),rise:1-ss(1.7,3.3,t)*.999,morn:1-ss(1.4,2.5,t),day:1-ss(.9,2.0,t),gap:1-ss(.8,1.5,t),words:1-ss(.55,1.25,t)};
+ if(late&&t<9.6)s.dawn=0;s.travel=.62*(t<8?t:t);s.t=t;s.g=0;s.sc=.72;s.o={y0:690,lw:890,capY:330,rb:1.06};
+ let cap='',capA=0;for(const[c,a,b]of CAPS)if(t>a&&t<b){cap=c;capA=ss(a,a+.55,t)*(1-ss(b-.5,b,t))}
+ $('#c').style.transform=`scale(${(1.03+.026*Math.sin(t/T*2*Math.PI)).toFixed(6)})`;cx.setTransform(1,0,0,1,0,0);R.render(cx,960,1200,s);
+ if(capA>.002){const l=cap.split('|');cx.save();cx.globalAlpha=capA;cx.font="italic 400 88px 'Playfair Display'";cx.textAlign='center';cx.fillStyle='#f4e9dd';cx.shadowColor='rgba(255,196,130,.45)';cx.shadowBlur=26;l.forEach((q,i)=>cx.fillText(q,480,(l.length>1?300:350)+i*102+(1-capA)*14));cx.restore()}}
+</script>
