@@ -21,7 +21,7 @@ const t=!v?'Add a headline, so people know what happened.':v.length>52?'This is 
 $('#post').oninput=draw;
 /* message */
 const copy=(b,t,f='Select the text and copy it')=>{const o=b.textContent,d=m=>{b.textContent=m;setTimeout(()=>b.textContent=o,2200)};(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>d('Copied'),()=>d(f))};
-const M='jason@apostrophie.org';$('#cp').onclick=e=>copy(e.target,M,'Use the Email us link');
+const M='lauren@apostrophie.org';$('#cp').onclick=e=>copy(e.target,M,'Use the Email us link');
 const F=$('#brief');
 const bad=(el,m)=>{let p=el.parentNode.querySelector('.err');if(!m){p&&p.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');return}if(!p){p=document.createElement('p');p.className='err';p.id=el.id+'-e';el.after(p)}p.textContent=m;el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',p.id)};
 F.onsubmit=e=>{e.preventDefault();const need=[['#f-n','Add your name, so we know who to write to.'],['#f-o','Add your organization.'],['#f-m','Tell us a little about what you need.']];let first;need.forEach(([s,m])=>{const el=$(s),x=!el.value.trim();bad(el,x?m:'');if(x&&!first)first=el});if(first){first.focus();return}
