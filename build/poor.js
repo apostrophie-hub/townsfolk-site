@@ -11,6 +11,8 @@ const all=()=>{fitAll();mode();if(off())fitAll();go()};addEventListener('scroll'
 w.addEventListener('focusin',e=>{if(off())return;const i=[...t.children].indexOf(e.target.closest('.pn'));if(i<0)return;t.parentNode.scrollLeft=0;const y=w.offsetTop+(w.offsetHeight-innerHeight)*i/N;if(Math.abs(scrollY-y)>innerHeight*.45)scrollTo({top:y,behavior:'instant'})})}
 /* drag the line between the old file and the restored picture */
 $$('.cmp').forEach(c=>$('input',c).oninput=e=>c.style.setProperty('--c',e.target.value+'%'));
+/* the first designs: on a phone they are a strip that scrolls sideways, so the strip takes keyboard focus and the arrow keys move it */
+{const s=$('.sheets'),k={tabindex:'0',role:'region','aria-label':'Our first designs, a strip that scrolls sideways'};new ResizeObserver(()=>{const on=s.scrollWidth>s.clientWidth+1;for(const a in k)on?s.setAttribute(a,k[a]):s.removeAttribute(a)}).observe(s)}
 /* the website, live in a browser and a phone */
 {const F=$$('#site iframe'),B=$$('.chap [data-go]'),say=$('#why1'),tb=$('.tour'),en=$('.enter');let i=0,tm=null,vis=false,on=false,mine=false;
 const z=()=>$$('#site .view').forEach(v=>{const f=$('iframe',v);f.style.setProperty('--z',v.clientWidth/f.offsetWidth*1.003||1)});z();new ResizeObserver(z).observe($('.rig'));

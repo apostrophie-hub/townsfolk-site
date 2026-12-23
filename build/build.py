@@ -1,6 +1,6 @@
 import re,html,shutil,os,json
 B='/home/claude/build/'; O='/home/claude/site/'
-BRAND='Townsfolk'; LEGAL='Apostrophie Ventures LLC'; MAIL='jason@apostrophie.org'; SITE='https://townsfolk.apostrophie.org'
+BRAND='Townsfolk'; LEGAL='Apostrophie Ventures LLC'; MAIL='lauren@apostrophie.org'; SITE='https://townsfolk.apostrophie.org'
 scene=open(B+'scene.svg').read(); scene_dusk=open(B+'scene_dusk.svg').read()
 _w=json.load(open(B+'logo2.json'))
 def wordmark(cls='wm'):
